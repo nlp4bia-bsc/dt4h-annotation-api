@@ -629,8 +629,8 @@ The `nerl-api` service caps its own logs in `docker-compose.yml`. To fix every
 container on the host:
 
 ```bash
-sudo ./deploy/fix_docker_logs.sh             # do the fix
-sudo ./deploy/fix_docker_logs.sh --dry-run   # optional: only show what it would do
+sudo bash deploy/fix_docker_logs.sh             # do the fix
+sudo bash deploy/fix_docker_logs.sh --dry-run   # optional: only show what it would do
 ```
 
 It archives the current logs (gzipped, in `/var/log/docker-log-archive`), empties

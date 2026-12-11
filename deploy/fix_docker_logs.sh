@@ -11,8 +11,8 @@
 #   4. restarts Docker and recreates the containers so the new setting applies
 #
 # Usage
-#   sudo ./deploy/fix_docker_logs.sh             # do the fix
-#   sudo ./deploy/fix_docker_logs.sh --dry-run   # optional: only show what it would do
+#   sudo bash deploy/fix_docker_logs.sh             # do the fix
+#   sudo bash deploy/fix_docker_logs.sh --dry-run   # optional: only show what it would do
 #
 # The whole stack is briefly down while Docker restarts: run it in a quiet
 # moment. Data in volumes is kept; recreating a container discards only files
@@ -131,8 +131,8 @@ else
     info "free space: $(human "$free"), estimated archive size: $(human "$need")"
     if [ "$free" -lt "$need" ]; then
         die "not enough room for the archive in $ARCHIVE_DIR.
-       Point ARCHIVE_DIR at a bigger disk, e.g.  sudo ARCHIVE_DIR=/data/log-archive $0
-       or, if the old logs are not needed:      sudo NO_ARCHIVE=1 $0"
+       Point ARCHIVE_DIR at a bigger disk, e.g.  sudo ARCHIVE_DIR=/data/log-archive bash $0
+       or, if the old logs are not needed:      sudo NO_ARCHIVE=1 bash $0"
     fi
 fi
 
