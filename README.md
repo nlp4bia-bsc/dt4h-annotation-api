@@ -621,6 +621,25 @@ docker compose up
 
 The default port is `5000` and can be changed in `docker-compose.yml`.
 
+### Container log size
+
+Docker's default log driver never rotates, so on a long-running host the
+container logs (NiFi and Elasticsearch especially) can grow to tens of GB.
+The `nerl-api` service caps its own logs in `docker-compose.yml`. To fix every
+container on the host:
+
+```bash
+sudo ./deploy/fix_docker_logs.sh             # do the fix
+sudo ./deploy/fix_docker_logs.sh --dry-run   # optional: only show what it would do
+```
+
+It archives the current logs (gzipped, in `/var/log/docker-log-archive`), empties
+them, sets rotation + compression in `/etc/docker/daemon.json` (5 × 50 MB per
+container, previous file backed up), restarts Docker and recreates the
+containers. The stack is down for the restart, and archiving a large log takes a
+while beforehand, during which everything keeps running. Containers not started
+by compose are listed at the end for recreating by hand.
+
 ---
 
 ## Architecture

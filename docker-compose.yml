@@ -10,6 +10,12 @@ services:
       - ./app:/NERL_API/app   # map local /app to container container /app
     restart: unless-stopped
     privileged: true
+    logging:
+      driver: local          # rotated + compressed; `docker logs` still works
+      options:
+        max-size: "50m"
+        max-file: "5"
+        compress: "true"
 
 networks:
   default:
